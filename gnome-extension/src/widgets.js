@@ -270,7 +270,7 @@ export function addTooltip(button, text = null) {
                 text: title,
                 style_class: Theme.isLight() ? 'isle-tooltip isle-tooltip-light' : 'isle-tooltip',
             });
-            Main.layoutManager.addTopChrome(tooltip, {affectsInputRegion: false});
+            Main.uiGroup.add_child(tooltip);
             const [x, y] = button.get_transformed_position();
             const [width, height] = button.get_transformed_size();
             const [, tipWidth] = tooltip.get_preferred_width(-1);
