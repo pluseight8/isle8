@@ -12,13 +12,30 @@ OLD_UUID="isle@isle.github.io"
 BINDIR="$HOME/.local/bin"
 DATA="${XDG_DATA_HOME:-$HOME/.local/share}"
 CONFIG="${XDG_CONFIG_HOME:-$HOME/.config}"
-WORK="$(mktemp -d)"
-trap 'rm -rf "$WORK"' EXIT
 
 # A bold heading for each stage.
 step() { printf '\033[1m==> %s\033[0m\n' "$*"; }
 
 [ "$(id -u)" -ne 0 ] || { echo "Запустите скрипт от своего имени, без sudo. Isle8 устанавливается в домашнюю папку." >&2; exit 1; }
+# Rustup may have been installed after this shell started. The release archive already contains isled.
+if [ ! -f bin/isled ] && ! command -v cargo >/dev/null; then
+    for cargo_bin in "${CARGO_HOME:-$HOME/.cargo}/bin" "$HOME/.cargo/bin"; do
+        if [ -f "$cargo_bin/cargo" ] && [ -x "$cargo_bin/cargo" ]; then
+            export PATH="$cargo_bin:$PATH"
+            break
+        fi
+    done
+    if ! command -v cargo >/dev/null; then
+        printf '%s\n' 'Для сборки Isle8 нужен Cargo. Установите Rust через https://rustup.rs/.' \
+            "Затем выполните source \"\$HOME/.cargo/env\" и повторите ./install.sh." \
+            'Готовый архив устанавливается без Rust: https://github.com/pluseight8/isle8/releases' >&2
+        exit 1
+    fi
+fi
+
+WORK="$(mktemp -d)"
+trap 'rm -rf "$WORK"' EXIT
+
 # One install at a time (an update clicked in Settings and one run in a terminal): the second stops.
 mkdir -p "$DATA/isle"
 if command -v flock >/dev/null; then
@@ -146,7 +163,7 @@ rm -rf "$DATA/isle"/extension-new*
 STAGE="$(mktemp -d "$DATA/isle/extension-new.XXXXXX")"
 chmod 755 "$STAGE"
 mkdir -p "$(dirname "$DEST")"
-cp -r gnome-extension/. "$STAGE/"
+cp -R gnome-extension/. "$STAGE/"
 glib-compile-schemas "$STAGE/schemas"
 rm -rf "$DEST"
 mv "$STAGE" "$DEST"

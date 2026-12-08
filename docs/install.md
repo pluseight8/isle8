@@ -11,19 +11,29 @@
 
 ## Сборка из исходников
 
-Для полного набора компонентов нужен [Rust 1.92 или новее](https://rustup.rs/). В Ubuntu и Debian зависимости можно установить командой:
+Для полного набора компонентов нужен Rust 1.92 или новее. Для одной фоновой службы достаточно Rust 1.88. Установите Rust и Cargo через Rustup от своего имени:
+
+~~~sh
+curl --proto '=https' --tlsv1.2 -fsS https://sh.rustup.rs | sh
+source "$HOME/.cargo/env"
+cargo --version
+~~~
+
+Если Rustup уже установлен, достаточно загрузить его окружение командой `source "$HOME/.cargo/env"`. Если при установке вы задали `CARGO_HOME`, используйте `source "$CARGO_HOME/env"`. [Rustup](https://rustup.rs/)
+
+В Ubuntu и Debian зависимости сборки можно установить командой:
 
 ~~~sh
 sudo apt install git build-essential pkg-config libgtk-4-dev cmake libclang-dev libvulkan-dev glslc
 ~~~
 
-В Fedora:
+В обычной Fedora или в Fedora-контейнере:
 
 ~~~sh
-sudo dnf install git gcc-c++ pkgconf gtk4-devel cmake clang-devel vulkan-loader-devel glslc
+sudo dnf install git gcc-c++ make pkgconf-pkg-config gtk4-devel cmake clang-devel vulkan-loader-devel glslc
 ~~~
 
-Для одной фоновой службы достаточно Rust 1.88. Файлы разработки GTK 4 нужны для перетаскивания файлов, CMake, компилятор C++ и libclang — для распознавания речи. Без Vulkan и `glslc` распознавание работает на центральном процессоре.
+Файлы разработки GTK 4 нужны для перетаскивания файлов, CMake, компилятор C++ и libclang — для распознавания речи. Без Vulkan и `glslc` установка из исходников собирает распознавание речи для центрального процессора.
 
 ~~~sh
 git clone https://github.com/pluseight8/isle8.git
@@ -32,6 +42,19 @@ cd isle8
 ~~~
 
 В Wayland выйдите из сеанса и войдите снова. Для GNOME Shell 46–48 в X11 можно нажать **Alt+F2**, ввести `r` и нажать **Enter**. Если пользовательские расширения выключены, включите их в приложении «Расширения».
+
+## Bazzite и Fedora Atomic
+
+В сеансе GNOME распакуйте готовый архив и запустите `./install.sh` в обычном терминале. Rust, Cargo и изменения системного образа для этого способа не нужны. [Готовые пакеты](#готовые-пакеты)
+
+Если архив ещё не опубликован, установите Rustup в домашнюю папку. При наличии компилятора и зависимостей соберите Isle8 на хосте по инструкции выше. Зависимости можно установить внутри Fedora-контейнера той же версии, что и хост. Например, в Bazzite:
+
+~~~sh
+distrobox create --name isle8-build --image "registry.fedoraproject.org/fedora:$(rpm -E %fedora)"
+distrobox enter isle8-build
+~~~
+
+В контейнере установите зависимости Fedora из раздела выше и программы для упаковки (`sudo dnf install binutils tar gzip`). Настройте Rustup и выполните `./scripts/package.sh` из каталога Isle8. В обычном терминале хоста распакуйте архив из папки `dist` и выполните его `./install.sh`. [Установка программ в Bazzite](https://docs.bazzite.gg/Installing_and_Managing_Software/software-intro/)
 
 ## Готовые пакеты
 
