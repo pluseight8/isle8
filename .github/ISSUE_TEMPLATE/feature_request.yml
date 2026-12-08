@@ -1,0 +1,21 @@
+name: Предложить улучшение
+description: Расскажите, чего вам не хватает в Isle8
+labels: [enhancement]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: Какую задачу вы хотите решить?
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Что сейчас мешает её решить?
+    validations:
+      required: true
+  - type: textarea
+    id: how
+    attributes:
+      label: Как должно работать улучшение?
+      description: "[Текущее поведение Isle8](https://github.com/pluseight8/isle8/blob/main/docs/product-spec.md)"

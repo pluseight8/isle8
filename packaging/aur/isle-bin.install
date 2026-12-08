@@ -1,0 +1,13 @@
+post_install() {
+  echo 'Войдите в сеанс GNOME заново и включите Isle8 в приложении «Расширения» или командой:'
+  echo '  gnome-extensions enable isle@zickrian.github.io'
+  echo 'Чтобы настроить распознавание речи, выполните isle-setup-voice.'
+}
+
+post_upgrade() {
+  echo 'Выйдите из сеанса и войдите снова, чтобы GNOME Shell загрузил новую версию Isle8.'
+}
+
+pre_remove() {
+  echo 'Пользователи, подключившие обработчики Claude Code или Codex, могут удалить их командой isled --unhook-all перед удалением пакета.'
+}

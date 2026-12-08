@@ -1,0 +1,50 @@
+# Maintainer: pluseight8 <214004178+pluseight8@users.noreply.github.com>
+# Original packaging: zickrian
+# Пакет из архива выпуска Isle8. После публикации выпуска выполните
+# `./update.sh <версия>`, чтобы записать версию и SHA-256 в рецепт и .SRCINFO.
+
+pkgname=isle8-bin
+pkgver=1.8.3
+pkgrel=1
+pkgdesc='Панель быстрого доступа для GNOME Shell: музыка, уведомления, календарь, таймер и полка'
+arch=('x86_64')
+url='https://github.com/pluseight8/isle8'
+license=('GPL-3.0-or-later' 'OFL-1.1')
+depends=('gnome-shell>=1:46' 'dconf' 'gtk4' 'glib2' 'pango' 'gdk-pixbuf2' 'gcc-libs' 'glibc' 'bash')
+optdepends=('vulkan-icd-loader: распознавание речи на видеокарте')
+provides=('isle')
+conflicts=('isle' 'isle-bin')
+options=('!strip' '!debug')
+install=isle-bin.install
+source_x86_64=("https://github.com/pluseight8/isle8/releases/download/v$pkgver/isle-$pkgver-$CARCH-linux.tar.gz")
+# До первого выпуска у рецепта нет опубликованной контрольной суммы.
+sha256sums_x86_64=('')
+
+package() {
+  cd "isle-$pkgver-$CARCH-linux"
+  local uuid=isle@zickrian.github.io
+
+  install -Dm755 -t "$pkgdir/usr/bin" bin/isled bin/isle-shelf bin/isle-whisper scripts/isle-charge-limit
+  install -Dm755 scripts/setup-voice.sh "$pkgdir/usr/bin/isle-setup-voice"
+
+  local ext="$pkgdir/usr/share/gnome-shell/extensions/$uuid"
+  install -d "$ext"
+  cp -r --no-preserve=ownership gnome-extension/. "$ext/"
+  # The settings schema goes where the system compiles it; the extension then finds it there.
+  install -Dm644 -t "$pkgdir/usr/share/glib-2.0/schemas" "$ext"/schemas/*.gschema.xml
+  rm -r "$ext/schemas"
+  chmod -R u=rwX,go=rX "$ext"
+
+  local service
+  for service in io.github.zickrian.isle.Daemon.service io.github.zickrian.isle.ShelfWindow.service isled.service; do
+    sed -e 's|@BINDIR@|/usr/bin|' -e 's|file://%h/.local/share/doc/isle|file:///usr/share/doc/isle|' \
+      "data/$service" > "$srcdir/$service"
+  done
+  install -Dm644 -t "$pkgdir/usr/share/dbus-1/services" \
+    "$srcdir/io.github.zickrian.isle.Daemon.service" "$srcdir/io.github.zickrian.isle.ShelfWindow.service"
+  install -Dm644 -t "$pkgdir/usr/lib/systemd/user" "$srcdir/isled.service"
+
+  install -Dm644 -t "$pkgdir/usr/share/fonts/isle" data/fonts/AdwaitaSans-Regular.ttf
+  install -Dm644 -t "$pkgdir/usr/share/licenses/$pkgname" LICENSE data/fonts/AdwaitaSans-LICENSE.txt
+  install -Dm644 -t "$pkgdir/usr/share/doc/isle" README.md CHANGELOG.md
+}

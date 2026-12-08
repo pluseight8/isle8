@@ -1,0 +1,70 @@
+name: Выпуск для GNOME
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  id-token: write
+  attestations: write
+
+jobs:
+  package:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - name: Проверить версию
+        if: github.ref_type == 'tag'
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          grep -Fxq "version = \"$version\"" Cargo.toml
+          grep -Fq "\"version-name\": \"$version\"" gnome-extension/metadata.json
+          grep -Fq "## [$version]" CHANGELOG.md
+      - name: Установить зависимости сборки
+        run: |
+          sudo rm -f /var/lib/man-db/auto-update
+          printf 'Acquire::Retries "5";\nAcquire::http::Timeout "30";\nAcquire::https::Timeout "30";\n' |
+            sudo tee /etc/apt/apt.conf.d/99retries >/dev/null
+          sudo apt-get update
+          sudo apt-get install -y libgtk-4-dev rpm file cmake g++ clang libclang-dev libvulkan-dev glslc
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - name: Собрать архив, DEB и RPM
+        run: |
+          tarball="$(scripts/package.sh | tail -n1)"
+          scripts/package-system.sh "$tarball"
+          cd dist
+          for file in *.deb *.rpm; do sha256sum "$file" > "$file.sha256"; done
+      - name: Подтвердить происхождение файлов
+        if: github.ref_type == 'tag'
+        uses: actions/attest-build-provenance@v4
+        with:
+          subject-path: |
+            dist/*.tar.gz
+            dist/*.deb
+            dist/*.rpm
+      - uses: actions/upload-artifact@v7
+        with:
+          name: isle8-packages
+          path: dist/*
+      - name: Опубликовать выпуск
+        if: github.ref_type == 'tag'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="$GITHUB_REF_NAME"
+          files=(dist/*.tar.gz dist/*.deb dist/*.rpm dist/*.sha256)
+          awk -v v="${tag#v}" 'index($0, "## [" v "]") == 1 {on = 1; next} /^## \[/ {on = 0} on' CHANGELOG.md > notes.md
+          if gh release view "$tag" >/dev/null 2>&1; then
+            gh release upload "$tag" "${files[@]}" --clobber
+          else
+            gh release create "$tag" "${files[@]}" --verify-tag --draft --title "Isle8 ${tag#v}" --notes-file notes.md
+          fi
+          if [[ "$tag" == *-* ]]; then
+            gh release edit "$tag" --draft=false --prerelease --latest=false
+          else
+            gh release edit "$tag" --draft=false --prerelease=false --latest
+          fi

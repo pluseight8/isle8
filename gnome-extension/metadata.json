@@ -1,0 +1,16 @@
+{
+  "uuid": "isle@zickrian.github.io",
+  "name": "Isle8",
+  "description": "Панель быстрого доступа для GNOME Shell. Музыка с текстами песен, звонки, уведомления, таймер фокусировки, напоминания, календарь, полка для файлов, статистика приложений и голосовой ассистент.",
+  "shell-version": [
+    "46",
+    "47",
+    "48",
+    "49",
+    "50",
+    "51"
+  ],
+  "settings-schema": "org.gnome.shell.extensions.isle",
+  "url": "https://github.com/pluseight8/isle8",
+  "version-name": "1.8.3"
+}

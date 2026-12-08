@@ -1,0 +1,590 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist>
+  <schema id="org.gnome.shell.extensions.isle" path="/org/gnome/shell/extensions/isle/">
+    <key name="top-bar-style" type="s">
+      <choices>
+        <choice value="glass"/>
+        <choice value="black"/>
+      </choices>
+      <default>'glass'</default>
+      <summary>Оформление верхней панели</summary>
+      <description>«glass» — прозрачная панель без собственной заливки. «black» — чёрная панель, с которой островок сливается.</description>
+    </key>
+    <key name="island-theme" type="s">
+      <choices>
+        <choice value="system"/>
+        <choice value="light"/>
+        <choice value="dark"/>
+        <choice value="black"/>
+        <choice value="glass"/>
+        <choice value="clear"/>
+      </choices>
+      <default>'system'</default>
+      <summary>Тема островка</summary>
+      <description>По умолчанию используется оформление GNOME. Доступны светлая и тёмная темы Adwaita, чёрная тема и два вида стекла. Режим высокой контрастности GNOME имеет приоритет.</description>
+    </key>
+    <key name="open-size" type="s">
+      <choices>
+        <choice value="standard"/>
+        <choice value="large"/>
+      </choices>
+      <default>'standard'</default>
+      <summary>Размер островка</summary>
+      <description>«standard» — обычный размер. «large» — больше места на вкладках, крупнее текст и значки.</description>
+    </key>
+    <key name="clock-date" type="b">
+      <default>false</default>
+      <summary>Дата рядом с часами на свёрнутом островке</summary>
+      <description>Например, «пт, 6» рядом со временем.</description>
+    </key>
+    <key name="island-clock" type="b">
+      <default>true</default>
+      <summary>Часы на свёрнутом островке</summary>
+      <description>В открытом островке часы остаются, даже если этот параметр выключен.</description>
+    </key>
+    <key name="top-bar-clock" type="s">
+      <choices>
+        <choice value="off"/>
+        <choice value="left"/>
+        <choice value="right"/>
+      </choices>
+      <default>'off'</default>
+      <summary>Часы Isle8 в верхней панели</summary>
+      <description>«off» — выключены. «left» и «right» добавляют часы у соответствующего края. Нажатие на часы открывает календарь.</description>
+    </key>
+    <key name="top-bar-clock-shows" type="s">
+      <choices>
+        <choice value="time"/>
+        <choice value="day"/>
+        <choice value="date"/>
+        <choice value="date-only"/>
+      </choices>
+      <default>'time'</default>
+      <summary>Содержимое часов на верхней панели</summary>
+      <description>«time» — время, «day» — день недели и время, «date» — дата и время, «date-only» — только дата. Формат времени задаёт clock-format.</description>
+    </key>
+    <key name="clock-format" type="s">
+      <choices>
+        <choice value="system"/>
+        <choice value="24h"/>
+        <choice value="12h"/>
+      </choices>
+      <default>'system'</default>
+      <summary>Формат времени</summary>
+      <description>«system» — как в GNOME, «24h» — 20:40, «12h» — 8:40 PM. Пометку AM/PM задаёт clock-meridiem.</description>
+    </key>
+    <key name="clock-meridiem" type="b">
+      <default>true</default>
+      <summary>AM/PM в 12-часовом формате</summary>
+      <description>Управляет пометками AM/PM рядом с часами на островке и панели. Время в списках событий и уведомлений сохраняет пометки.</description>
+    </key>
+    <key name="glass-tint" type="i">
+      <range min="0" max="100"/>
+      <default>0</default>
+      <summary>Затемнение стекла</summary>
+      <description>Для темы «Стекло». От 0 (прозрачное стекло) до 100 (тёмное матовое стекло). Фон размыт в обоих случаях.</description>
+    </key>
+    <key name="top-bar-opacity" type="i">
+      <range min="0" max="100"/>
+      <default>0</default>
+      <summary>Непрозрачность верхней панели</summary>
+      <description>В процентах. 0 — стекло, 100 — чёрная панель, с которой островок сливается. Если значение не задано, используется top-bar-style.</description>
+    </key>
+    <key name="top-bar-color" type="b">
+      <default>false</default>
+      <summary>Isle8 меняет оформление верхней панели</summary>
+      <description>Цвет панели зависит от top-bar-opacity. Когда параметр выключен, оформление панели задаёт тема GNOME или другое расширение.</description>
+    </key>
+    <key name="top-bar-black-with-windows" type="b">
+      <default>false</default>
+      <summary>Чёрная верхняя панель у окна</summary>
+      <description>Панель становится чёрной, когда её касается окно.</description>
+    </key>
+    <key name="island-shape" type="s">
+      <choices>
+        <choice value="notch"/>
+        <choice value="pill"/>
+      </choices>
+      <default>'pill'</default>
+      <summary>Форма островка</summary>
+      <description>«notch» — вырез у верхнего края. «pill» — капсула с округлыми краями.</description>
+    </key>
+    <key name="island-in-top-bar" type="b">
+      <default>true</default>
+      <summary>Свёрнутый островок внутри верхней панели</summary>
+      <description>Высота панели меняется, чтобы свёрнутый островок оставлял место для окон. Открытый островок и события по-прежнему выступают за панель.</description>
+    </key>
+    <key name="lyrics-online" type="b">
+      <default>true</default>
+      <summary>Искать тексты песен в интернете</summary>
+      <description>Искать в LRCLIB по названию песни, исполнителю и длительности.</description>
+    </key>
+    <key name="check-updates" type="b">
+      <default>true</default>
+      <summary>Сообщать о новых версиях Isle8</summary>
+      <description>Проверять выпуски на GitHub не чаще раза в день.</description>
+    </key>
+    <key name="update-shown" type="s">
+      <default>''</default>
+      <summary>Последняя версия, о которой уже сообщили</summary>
+    </key>
+    <key name="prefs-page" type="s">
+      <default>''</default>
+      <summary>Вкладка параметров, которую нужно открыть</summary>
+      <description>Кнопка «Обновить» на островке открывает вкладку «О расширении».</description>
+    </key>
+    <key name="open-on" type="s">
+      <choices>
+        <choice value="hover"/>
+        <choice value="click"/>
+      </choices>
+      <default>'click'</default>
+      <summary>Как раскрывать островок</summary>
+      <description>«hover» — при наведении, «click» — при нажатии.</description>
+    </key>
+    <key name="hover-delay" type="i">
+      <range min="60" max="1000"/>
+      <default>120</default>
+      <summary>Задержка открытия при наведении в миллисекундах</summary>
+    </key>
+    <key name="auto-hide" type="s">
+      <choices>
+        <choice value="off"/>
+        <choice value="always"/>
+        <choice value="top-bar"/>
+        <choice value="windows"/>
+      </choices>
+      <default>'off'</default>
+      <summary>Автоматически скрывать свёрнутый островок</summary>
+      <description>«off» — всегда виден. «always» — скрывается после ухода указателя. «top-bar» — скрывается вместе с панелью. «windows» — скрывается, когда окна доходят до верхнего края. Указатель и события показывают островок снова.</description>
+    </key>
+    <key name="auto-hide-delay" type="i">
+      <range min="1" max="60"/>
+      <default>3</default>
+      <summary>Задержка скрытия свёрнутого островка в секундах</summary>
+    </key>
+    <key name="alerts-over-fullscreen" type="b">
+      <default>false</default>
+      <summary>События поверх полноэкранных приложений</summary>
+      <description>Уведомления, вызовы и таймеры видны поверх полноэкранных приложений. Если параметр выключен, события ждут выхода из полноэкранного режима.</description>
+    </key>
+    <key name="reveal-in-fullscreen" type="b">
+      <default>false</default>
+      <summary>Показывать островок у верхней границы полноэкранного приложения</summary>
+      <description>При наведении на верхний край экрана островок появляется и виден, пока над ним находится указатель.</description>
+    </key>
+    <key name="island-monitor" type="s">
+      <choices>
+        <choice value="primary"/>
+        <choice value="active"/>
+        <choice value="all"/>
+      </choices>
+      <default>'primary'</default>
+      <summary>Монитор, на котором показывается островок</summary>
+      <description>«primary» — основной монитор. «active» — монитор активного окна. «all» — активный монитор и свёрнутые островки с событиями на других мониторах.</description>
+    </key>
+    <key name="notch-depth" type="i">
+      <range min="24" max="40"/>
+      <default>30</default>
+      <summary>Высота островка</summary>
+      <description>Высота от нижнего края верхней панели до края свёрнутого островка в пикселях, если он расположен ниже панели.</description>
+    </key>
+    <key name="notch-gap" type="b">
+      <default>true</default>
+      <summary>Отступ под островком</summary>
+      <description>Если свёрнутый островок находится в верхней панели, панель немного выше островка и создаёт отступ до окон.</description>
+    </key>
+    <key name="replace-osd" type="b">
+      <default>true</default>
+      <summary>Показывать громкость и яркость на островке</summary>
+    </key>
+    <key name="system-alerts" type="b">
+      <default>true</default>
+      <summary>Предупреждения об аккумуляторе, сети, Bluetooth и Caps Lock</summary>
+      <description>Параметр версий до 0.7. Используется при переносе значения в отдельные параметры alert-power, alert-network, alert-bluetooth и alert-caps-lock.</description>
+    </key>
+    <key name="alert-power" type="b">
+      <default>true</default>
+      <summary>Показывать события питания и аккумулятора</summary>
+    </key>
+    <key name="alert-network" type="b">
+      <default>true</default>
+      <summary>Показывать события сети</summary>
+    </key>
+    <key name="alert-bluetooth" type="b">
+      <default>true</default>
+      <summary>Показывать события Bluetooth</summary>
+    </key>
+    <key name="alert-bluetooth-battery" type="b">
+      <default>true</default>
+      <summary>Предупреждать о низком заряде Bluetooth-устройств</summary>
+      <description>Предупреждать при снижении заряда до 20, 10 и 5 процентов. Повторять для уровня только после зарядки более чем на 5 процентных пунктов выше него. Предупреждения видны в режиме «Не беспокоить».</description>
+    </key>
+    <key name="alert-caps-lock" type="b">
+      <default>true</default>
+      <summary>Показывать переключение Caps Lock</summary>
+    </key>
+    <key name="event-alerts" type="b">
+      <default>true</default>
+      <summary>Напоминать о событиях календаря</summary>
+      <description>Перед событием с указанным временем. Если есть ссылка на встречу, показывается кнопка подключения.</description>
+    </key>
+    <key name="event-alert-minutes" type="i">
+      <range min="1" max="60"/>
+      <default>5</default>
+      <summary>За сколько минут напоминать о событии</summary>
+    </key>
+    <key name="event-calendar" type="s">
+      <default>''</default>
+      <summary>Календарь для новых событий</summary>
+      <description>Идентификатор источника Evolution Data Server, например календаря из сетевой учётной записи. «isle» — локальный календарь Isle8. Пустое значение использует первый календарь или локальный, если других нет.</description>
+    </key>
+    <key name="world-clocks" type="b">
+      <default>true</default>
+      <summary>Мировые часы на вкладке «Календарь»</summary>
+      <description>Показывать время в городах, добавленных в мировые часы GNOME.</description>
+    </key>
+    <key name="hidden-pages" type="as">
+      <default>[]</default>
+      <summary>Скрытые вкладки островка</summary>
+      <description>Имена вкладок music, notifications, focus, reminders, shelf и calendar. У «Приложений» и «Лимитов ИИ» отдельные переключатели.</description>
+    </key>
+    <key name="page-order" type="as">
+      <default>[]</default>
+      <summary>Порядок вкладок открытого островка</summary>
+      <description>Слева направо. Пустой список использует исходный порядок. Вкладка вызова во время звонка всегда первая.</description>
+    </key>
+    <key name="app-usage" type="b">
+      <default>false</default>
+      <summary>Учёт времени использования приложений</summary>
+      <description>На этом компьютере хранятся данные за 30 дней. Иногда отсчёт останавливается после пяти минут бездействия, если ни одно приложение не удерживает экран включённым.</description>
+    </key>
+    <key name="devices-page" type="b">
+      <default>false</default>
+      <summary>Вкладка «Устройства»</summary>
+      <description>Показывает подключённые устройства Bluetooth и их заряд. Вкладка видна при подключении хотя бы одного устройства.</description>
+    </key>
+    <key name="app-usage-clear" type="b">
+      <default>false</default>
+      <summary>Однократно очистить статистику приложений</summary>
+      <description>Островок сбрасывает параметр после очистки.</description>
+    </key>
+    <key name="agent-alerts-claude" type="b">
+      <default>true</default>
+      <summary>Уведомления Claude Code на островке</summary>
+      <description>Управляет обработчиком в настройках Claude Code для показа запросов и завершения работы.</description>
+    </key>
+    <key name="agent-alerts-codex" type="b">
+      <default>true</default>
+      <summary>Уведомления Codex на островке</summary>
+      <description>Управляет обработчиками в hooks.json Codex для показа запросов и завершения работы.</description>
+    </key>
+    <key name="agents-announced" type="as">
+      <default>[]</default>
+      <summary>ИИ-агенты, о подключении которых уже сообщалось</summary>
+      <description>О подключении каждого агента сообщается один раз.</description>
+    </key>
+    <key name="gnome-banners" type="b">
+      <default>false</default>
+      <summary>Оставить всплывающие уведомления GNOME</summary>
+      <description>Уведомления остаются в истории островка, даже если баннеры показывает GNOME.</description>
+    </key>
+    <key name="tall-notifications" type="b">
+      <default>false</default>
+      <summary>Увеличенная высота вкладки «Уведомления»</summary>
+      <description>Позволяет вывести больше записей. Вкладка занимает не более половины экрана.</description>
+    </key>
+    <key name="notification-seconds" type="i">
+      <range min="4" max="8"/>
+      <default>4</default>
+      <summary>Сколько секунд видно уведомление приложения</summary>
+      <description>Наведение указателя приостанавливает отсчёт. Критические уведомления видны 20 секунд, краткие — 2,5 секунды.</description>
+    </key>
+    <key name="super-v" type="s">
+      <choices>
+        <choice value="isle"/>
+        <choice value="calendar"/>
+        <choice value="none"/>
+        <choice value="gnome"/>
+      </choices>
+      <default>'calendar'</default>
+      <summary>Действие сочетания Super+V</summary>
+      <description>«isle» — история буфера обмена; «calendar» и прежнее «gnome» — календарь; «none» — ничего. Если выбранная вкладка скрыта, открывается другая.</description>
+    </key>
+    <key name="track-peek" type="b">
+      <default>true</default>
+      <summary>Кратко показывать новую композицию при смене песни</summary>
+    </key>
+    <key name="privacy-indicators" type="b">
+      <default>true</default>
+      <summary>Показывать работу камеры, микрофона и демонстрации экрана</summary>
+    </key>
+    <key name="call-activity" type="b">
+      <default>true</default>
+      <summary>Показывать вызовы на островке</summary>
+      <description>Островок показывает активный вызов, управление микрофоном и кнопку перехода к вызову.</description>
+    </key>
+    <key name="call-preview" type="b">
+      <default>true</default>
+      <summary>Предпросмотр видео вызова</summary>
+      <description>Островок показывает содержимое окна участников вызова. Оно скрывается при демонстрации экрана и не записывается.</description>
+    </key>
+    <key name="focus-dnd" type="b">
+      <default>true</default>
+      <summary>Включать «Не беспокоить» на время сеансов концентрации</summary>
+    </key>
+    <key name="focus-dnd-owned" type="b">
+      <default>false</default>
+      <summary>Служебное значение: «Не беспокоить» включён сеансом концентрации</summary>
+      <description>Сохраняется при перезапуске и блокировке, чтобы вернуть предыдущий режим после сеанса.</description>
+    </key>
+    <key name="focus-dnd-declined" type="x">
+      <default>-1</default>
+      <summary>Служебное значение: в каком сеансе «Не беспокоить» выключили</summary>
+      <description>Момент начала сеанса в миллисекундах. Режим остаётся выключенным до завершения этого сеанса. Значение −1 означает, что сеанс не записан.</description>
+    </key>
+    <key name="clipboard-history" type="b">
+      <default>true</default>
+      <summary>Сохранять историю буфера обмена</summary>
+      <description>Текст, ссылки, изображения и файлы хранятся на этом компьютере.</description>
+    </key>
+    <key name="clipboard-ignored-apps" type="as">
+      <default>['org.keepassxc.KeePassXC.desktop', 'com.bitwarden.desktop.desktop', 'bitwarden.desktop', '1password.desktop', 'org.gnome.World.Secrets.desktop', 'org.gnome.seahorse.Application.desktop', 'proton-pass.desktop']</default>
+      <summary>Исключения буфера обмена</summary>
+      <description>Идентификаторы приложений, например менеджеров паролей.</description>
+    </key>
+    <key name="voice-assistant" type="b">
+      <default>true</default>
+      <summary>Голосовой ассистент</summary>
+      <description>Открывается сочетанием клавиш или кнопкой на островке. Запрос отправляется выбранному поставщику.</description>
+    </key>
+    <key name="shortcut-music" type="as">
+      <default>[]</default>
+      <summary>Сочетание для вкладки «Музыка»</summary>
+      <description>Открывает вкладку из любого приложения, повторное нажатие закрывает островок. По умолчанию не назначено.</description>
+    </key>
+    <key name="shortcut-notifications" type="as">
+      <default>[]</default>
+      <summary>Сочетание для вкладки «Уведомления»</summary>
+      <description>Открывает вкладку из любого приложения, повторное нажатие закрывает островок. По умолчанию не назначено.</description>
+    </key>
+    <key name="shortcut-focus" type="as">
+      <default>[]</default>
+      <summary>Сочетание для вкладки «Таймер»</summary>
+      <description>Открывает вкладку из любого приложения, повторное нажатие закрывает островок. По умолчанию не назначено.</description>
+    </key>
+    <key name="shortcut-reminders" type="as">
+      <default>[]</default>
+      <summary>Сочетание для вкладки «Напоминания»</summary>
+      <description>Открывает вкладку из любого приложения, повторное нажатие закрывает островок. По умолчанию не назначено.</description>
+    </key>
+    <key name="shortcut-shelf" type="as">
+      <default>[]</default>
+      <summary>Сочетание для вкладки «Полка»</summary>
+      <description>Открывает вкладку из любого приложения, повторное нажатие закрывает островок. По умолчанию не назначено.</description>
+    </key>
+    <key name="shortcut-calendar" type="as">
+      <default>[]</default>
+      <summary>Сочетание для вкладки «Календарь»</summary>
+      <description>Открывает вкладку из любого приложения, повторное нажатие закрывает островок. По умолчанию не назначено.</description>
+    </key>
+    <key name="shortcut-apps" type="as">
+      <default>[]</default>
+      <summary>Сочетание для вкладки «Приложения»</summary>
+      <description>Открывает вкладку из любого приложения, повторное нажатие закрывает островок. По умолчанию не назначено.</description>
+    </key>
+    <key name="shortcut-devices" type="as">
+      <default>[]</default>
+      <summary>Сочетание для вкладки «Устройства»</summary>
+      <description>Открывает вкладку из любого приложения, повторное нажатие закрывает островок. По умолчанию не назначено.</description>
+    </key>
+    <key name="shortcut-usage" type="as">
+      <default>[]</default>
+      <summary>Сочетание для вкладки «Лимиты ИИ»</summary>
+      <description>Открывает вкладку из любого приложения, повторное нажатие закрывает островок. По умолчанию не назначено.</description>
+    </key>
+    <key name="voice-shortcut" type="as">
+      <default><![CDATA[['<Super>i']]]></default>
+      <summary>Сочетание клавиш голосового ассистента</summary>
+      <description>Открывает ассистента и начинает запись. Повторное нажатие останавливает запись или начинает новый запрос после ответа.</description>
+    </key>
+    <key name="voice-provider" type="s">
+      <default>'auto'</default>
+      <summary>Поставщик ИИ для голосового ассистента</summary>
+      <description>«agy» (Antigravity), «claude» (Claude Code), «codex» (Codex), «grok» (Grok), «opencode» или «pi» (Pi). «auto» выбирает первого установленного поставщика с активной учётной записью.</description>
+    </key>
+    <key name="voice-claude-model" type="s">
+      <default>'sonnet'</default>
+      <summary>Модель Claude Code</summary>
+      <description>haiku, sonnet, opus или пустое значение для модели по умолчанию.</description>
+    </key>
+    <key name="voice-codex-model" type="s">
+      <default>''</default>
+      <summary>Модель Codex</summary>
+      <description>Идентификатор модели из Codex или пустое значение для модели по умолчанию.</description>
+    </key>
+    <key name="voice-grok-model" type="s">
+      <default>''</default>
+      <summary>Модель Grok</summary>
+      <description>Идентификатор модели из Grok или пустое значение для модели по умолчанию.</description>
+    </key>
+    <key name="voice-opencode-model" type="s">
+      <default>''</default>
+      <summary>Модель opencode</summary>
+      <description>Идентификатор в формате provider/model из списка «opencode models» или пустое значение для модели по умолчанию.</description>
+    </key>
+    <key name="voice-pi-model" type="s">
+      <default>''</default>
+      <summary>Модель Pi</summary>
+      <description>Идентификатор в формате provider/model из списка «pi --list-models» или пустое значение для модели по умолчанию.</description>
+    </key>
+    <key name="voice-agy-model" type="s">
+      <default>'gemini-3.8-flash-low'</default>
+      <summary>Модель Antigravity</summary>
+      <description>Идентификатор модели из списка «agy models» или пустое значение для модели по умолчанию.</description>
+    </key>
+    <key name="voice-speech-model" type="s">
+      <default>'small'</default>
+      <summary>Модель распознавания речи</summary>
+      <description>Модель whisper.cpp: tiny, base, small или medium. Чем больше модель, тем выше точность и время обработки. Модель загружается через isle-setup-voice.</description>
+    </key>
+    <key name="voice-language" type="s">
+      <default>''</default>
+      <summary>Язык распознавания речи</summary>
+      <description>Код языка, например «ru» или «en». Несколько кодов через запятую, например «ru,en», ограничивают автоопределение. Пустое значение определяет любой язык.</description>
+    </key>
+    <key name="bot-shape" type="s">
+      <choices>
+        <choice value="circle"/>
+        <choice value="pebble"/>
+        <choice value="squircle"/>
+        <choice value="capsule"/>
+        <choice value="cloud"/>
+        <choice value="hexagon"/>
+        <choice value="drop"/>
+        <choice value="ghost"/>
+        <choice value="cat"/>
+        <choice value="bunny"/>
+        <choice value="bull"/>
+        <choice value="star"/>
+        <choice value="shield"/>
+        <choice value="rocket"/>
+        <choice value="chat"/>
+        <choice value="lightbulb"/>
+        <choice value="brain"/>
+        <choice value="book"/>
+        <choice value="mug"/>
+        <choice value="magnifier"/>
+        <choice value="controller"/>
+        <choice value="witch-hat"/>
+        <choice value="paint-brush"/>
+        <choice value="sprout"/>
+        <choice value="watering-can"/>
+      </choices>
+      <default>'circle'</default>
+      <summary>Форма ассистента</summary>
+      <description>Круглая форма или фигура, например кот, ракета или кружка.</description>
+    </key>
+    <key name="bot-color" type="s">
+      <default>'cloud'</default>
+      <summary>Цвет ассистента</summary>
+      <description>Цвет из палитры Isle8, значение #rrggbb или «natural» для естественных цветов выбранной фигуры.</description>
+    </key>
+    <key name="bot-glow" type="s">
+      <default>'match'</default>
+      <summary>Подсветка при открытом ассистенте</summary>
+      <description>«match» — в цвет ассистента, «classic» — фиолетовая, синяя и голубая подсветка. Можно задать цвет в формате #rrggbb.</description>
+    </key>
+    <key name="voice-keep-chat" type="s">
+      <choices>
+        <choice value="idle-30m"/>
+        <choice value="idle-2h"/>
+        <choice value="day"/>
+      </choices>
+      <default>'day'</default>
+      <summary>Срок хранения истории диалога</summary>
+      <description>До полуночи, 30 минут или 2 часа бездействия. Затем Isle8 удаляет диалог и его локальную копию в истории поставщика.</description>
+    </key>
+    <key name="voice-use-selection" type="b">
+      <default>false</default>
+      <summary>Передавать выделенный текст голосовому ассистенту</summary>
+      <description>Текст из терминалов и приложений, добавленных в исключения буфера обмена, пропускается.</description>
+    </key>
+    <key name="voice-read-notifications" type="b">
+      <default>false</default>
+      <summary>Давать голосовому ассистенту доступ к уведомлениям</summary>
+      <description>Последние уведомления добавляются к запросу, чтобы ассистент мог их прочитать или обобщить.</description>
+    </key>
+    <key name="usage-enabled" type="b">
+      <default>true</default>
+      <summary>Показывать лимиты тарифов ИИ</summary>
+      <description>Вкладка с лимитами и предупреждения для доступных поставщиков.</description>
+    </key>
+    <key name="usage-claude" type="b">
+      <default>true</default>
+      <summary>Показывать лимиты Claude</summary>
+    </key>
+    <key name="usage-codex" type="b">
+      <default>true</default>
+      <summary>Показывать лимиты ChatGPT</summary>
+    </key>
+    <key name="usage-agy" type="b">
+      <default>false</default>
+      <summary>Показывать лимиты Antigravity</summary>
+      <description>Проверять через официальное приложение agy при открытии вкладки, максимум раз в 30 минут. Требуется agy от версии 1.1.11 и включённый ассистент.</description>
+    </key>
+    <key name="usage-grok" type="b">
+      <default>true</default>
+      <summary>Показывать лимиты Grok</summary>
+    </key>
+    <key name="hover-tabs" type="b">
+      <default>false</default>
+      <summary>Переключать вкладки при наведении</summary>
+      <description>На открытом островке активируется вкладка под указателем.</description>
+    </key>
+    <key name="compact-song-title" type="b">
+      <default>false</default>
+      <summary>Название композиции на свёрнутом островке</summary>
+      <description>Название песни и исполнитель отображаются вместо часов, пока играет музыка.</description>
+    </key>
+    <key name="seekbar-wave" type="b">
+      <default>false</default>
+      <summary>Анимировать шкалу воспроизведения под музыку</summary>
+      <description>Пока открыт проигрыватель или текст песни, установленный cava анализирует звук на этом компьютере.</description>
+    </key>
+    <key name="lyrics-netease" type="b">
+      <default>false</default>
+      <summary>Искать тексты песен также в NetEase</summary>
+      <description>Если в LRCLIB нет текста, в NetEase Cloud Music (music.163.com) отправляются название и исполнитель. Требуется включить lyrics-online.</description>
+    </key>
+    <key name="usage-order" type="as">
+      <default>[]</default>
+      <summary>Порядок тарифов на вкладке «Лимиты ИИ»</summary>
+      <description>Имена поставщиков: claude, codex, grok, agy. Пустой список использует исходный порядок.</description>
+    </key>
+    <key name="usage-layout" type="s">
+      <choices>
+        <choice value="single"/>
+        <choice value="rows"/>
+        <choice value="columns"/>
+      </choices>
+      <default>'single'</default>
+      <summary>Вид списка тарифов на вкладке «Лимиты ИИ»</summary>
+      <description>«single» — один тариф за раз, «rows» — тарифы друг под другом, «columns» — тарифы рядом.</description>
+    </key>
+    <key name="usage-warn" type="i">
+      <range min="50" max="99"/>
+      <default>80</default>
+      <summary>Доля израсходованного лимита для предупреждения в процентах</summary>
+    </key>
+    <key name="usage-critical" type="i">
+      <range min="50" max="100"/>
+      <default>95</default>
+      <summary>Доля израсходованного лимита для повторного предупреждения в процентах</summary>
+    </key>
+    <key name="chimes" type="b">
+      <default>true</default>
+      <summary>Подавать звук по завершении сеанса или перерыва, а также для напоминаний</summary>
+    </key>
+  </schema>
+</schemalist>

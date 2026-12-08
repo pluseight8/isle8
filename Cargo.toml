@@ -1,0 +1,96 @@
+[workspace]
+resolver = "3"
+members = [
+    "crates/isle-assistant",
+    "crates/isle-core",
+    "crates/isle-daemon",
+    "crates/isle-shelf",
+    "crates/isle-whisper",
+    "crates/isle-windows",
+]
+# isle-shelf needs the GTK 4 development files, and isle-whisper cmake, a C++
+# compiler, libclang and (for the GPU) the Vulkan headers and glslc, so they
+# are only built when asked for: `cargo build -p isle-shelf -p isle-whisper`.
+# isle-windows is Isle for Windows 11 (`cargo build -p isle-windows --target x86_64-pc-windows-gnu`); on Linux
+# only its platform-free parts build, for their tests.
+default-members = ["crates/isle-assistant", "crates/isle-core", "crates/isle-daemon"]
+
+[workspace.package]
+version = "1.8.3"
+edition = "2024"
+# isle-core and isled use let chains (1.88); isle-shelf sets its own, for gtk-rs.
+rust-version = "1.88"
+license = "GPL-3.0-or-later"
+repository = "https://github.com/pluseight8/isle8"
+# Released as programs, not on crates.io.
+publish = false
+
+[workspace.dependencies]
+isle-assistant = { path = "crates/isle-assistant" }
+isle-core = { path = "crates/isle-core" }
+
+anyhow = "1"
+dirs = "7"
+# Plain log lines: the journal adds the time, and filters are simple module names.
+env_logger = { version = "0.11", default-features = false }
+futures-util = { version = "0.3", default-features = false, features = ["std"] }
+# Dates and times in the local time zone, read from the system's own zoneinfo.
+jiff = { version = "1", default-features = false, features = ["std", "tz-system", "tzdb-zoneinfo", "perf-inline"] }
+gdk4-x11 = "0.11"
+gtk4 = { version = "0.11", features = ["v4_12"] }
+# Phone sharing's tiny HTTP server reads request heads with it; nothing else of a web stack.
+httparse = "1"
+image = { version = "0.25", default-features = false, features = ["png"] }
+inotify = { version = "0.11", default-features = false, features = ["stream"] }
+libc = "0.2"
+log = "0.4"
+# Names the shelf's previews as the extension does (the URI's MD5); no security rides on it.
+md5 = "0.8"
+# Phone sharing's QR code, as modules only: the extension draws them.
+qrcode = { version = "0.15", default-features = false }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+# Compares phone sharing's secret token in constant time.
+subtle = "2"
+# Edits Codex's config.toml in place, keeping its comments and layout.
+toml_edit = { version = "0.25", default-features = false, features = ["display", "parse"] }
+tokio = { version = "1", features = ["fs", "io-util", "macros", "net", "process", "rt", "signal", "sync", "time"] }
+# No gzip: the few small JSON answers are not worth a deflate implementation.
+ureq = { version = "3", default-features = false, features = ["rustls", "json"] }
+x11rb = "0.14"
+zbus = { version = "5", default-features = false, features = ["tokio"] }
+
+[profile.release]
+lto = "fat"
+codegen-units = 1
+strip = true
+
+# The service and the shelf are small and mostly wait: built for size. isle-whisper keeps
+# full speed for transcribing.
+[profile.release.package.isle-daemon]
+opt-level = "s"
+
+[profile.release.package.isle-core]
+opt-level = "s"
+
+[profile.release.package.isle-assistant]
+opt-level = "s"
+
+[profile.release.package.isle-shelf]
+opt-level = "s"
+
+# Isle for Windows too: its frames are drawn by Windows' own Direct2D, so its own code's speed is not what a frame
+# costs (measured: 1.07 ms a frame either way), and built for size it is a quarter smaller.
+[profile.release.package.isle-windows]
+opt-level = "s"
+
+# Their libraries too (zbus, tokio, image, ureq...): less code for isled to hold in memory. Not
+# whisper's, which keep full speed.
+[profile.release.package."*"]
+opt-level = "s"
+
+[profile.release.package.whisper-rs]
+opt-level = 3
+
+[profile.release.package.whisper-rs-sys]
+opt-level = 3

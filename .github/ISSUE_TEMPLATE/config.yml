@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Сообщить о проблеме безопасности
+    url: https://github.com/pluseight8/isle8/security/advisories/new
+    about: Отправьте сообщение приватно.
+  - name: Руководство по установке
+    url: https://github.com/pluseight8/isle8/blob/main/docs/install.md
+    about: Установка, обновление, удаление и диагностика.
