@@ -1557,18 +1557,29 @@ mod tests {
     #[test]
     fn every_shape_is_there_in_gnome_s_order() {
         let ids: Vec<&str> = shapes().iter().map(|s| s.id.as_str()).collect();
-        let round = [
-            "circle", "pebble", "squircle", "capsule", "cloud", "hexagon", "drop", "ghost",
-        ];
-        assert_eq!(&ids[..8], round);
-        assert_eq!(&ids[8..], MASCOT_IDS);
+        let schema = include_str!(
+            "../../../gnome-extension/schemas/org.gnome.shell.extensions.isle.gschema.xml"
+        );
+        let (_, shape_key) = schema.split_once(r#"<key name="bot-shape""#).unwrap();
+        let (shape_key, _) = shape_key.split_once("</key>").unwrap();
+        let gnome_ids: Vec<&str> = shape_key
+            .split(r#"<choice value=""#)
+            .skip(1)
+            .map(|choice| choice.split_once('"').unwrap().0)
+            .collect();
+        assert_eq!(ids, gnome_ids);
         for shape in shapes() {
+            assert!(
+                !shape.label.trim().is_empty() && shape.label != shape.id,
+                "{}",
+                shape.id
+            );
             assert_eq!(shape.outline.len(), 2 * SAMPLES, "{}", shape.id);
             assert!(shape.outline.iter().all(|v| v.is_finite()), "{}", shape.id);
         }
         // The objects as botMascots.js has them, read from the file itself.
         let cat = shape("cat");
-        assert_eq!(cat.label, "Cat");
+        assert_eq!(cat.id, "cat");
         assert_eq!(
             cat.eyes,
             Fit {
@@ -1581,7 +1592,7 @@ mod tests {
         let natural = cat.natural.as_ref().unwrap();
         assert_eq!(to_hex(natural.face), "#f4a650");
         assert_eq!(natural.parts.len(), 3);
-        assert_eq!(shape("witch-hat").label, "Witch hat");
+        assert!(shape("witch-hat").natural.is_some());
         assert_eq!(shape("star").natural.as_ref().unwrap().parts.len(), 0);
         assert_eq!(shape("no-such").id, "circle");
     }

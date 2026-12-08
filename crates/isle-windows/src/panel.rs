@@ -357,7 +357,7 @@ const KEEP_NAMES: [&str; 3] = [
     "2 hours without a word",
     "30 minutes without a word",
 ];
-/// The bot's shapes as Settings names them (bot.js's and botMascots.js's labels, in their order).
+/// The bot's English shape names, in the order of the shared shape ids.
 const SHAPE_NAMES: [&str; 25] = [
     "Circle",
     "Pebble",
@@ -2107,16 +2107,24 @@ mod tests {
     }
 
     #[test]
-    fn the_assistant_s_rows_are_gnome_s() {
-        // Each shape's name is the label bot.js and botMascots.js give it.
-        let labels: Vec<&str> = crate::bot::shapes()
-            .iter()
-            .map(|s| s.label.as_str())
-            .collect();
-        assert_eq!(labels, SHAPE_NAMES);
+    fn assistant_rows_keep_shared_shape_ids_and_settings() {
+        let settings = Settings::default();
+        let shapes = crate::bot::shapes();
+        assert_eq!(SHAPE_NAMES.len(), shapes.len());
+        assert!(
+            groups(Section::Assistant, &settings)
+                .into_iter()
+                .flat_map(|group| group.rows)
+                .any(|row| row.key == Key::BotShape
+                    && row.control == Control::Picker(&SHAPE_NAMES, Tiles::BotShape))
+        );
+        for (i, shape) in shapes.iter().enumerate() {
+            let picked = set(&settings, Key::BotShape, Value::Chosen(i));
+            assert_eq!(picked.bot_shape, shape.id);
+            assert_eq!(value(Key::BotShape, &picked, false), Value::Chosen(i));
+        }
         let colors: Vec<&str> = crate::bot::COLORS.iter().map(|c| c.label).collect();
         assert_eq!(&COLOR_NAMES[1..COLOR_NAMES.len() - 1], colors);
-        let settings = Settings::default();
         assert_eq!(value(Key::VoiceModel, &settings, false), Value::Chosen(1));
         assert_eq!(
             value(Key::VoiceShortcut, &settings, false),

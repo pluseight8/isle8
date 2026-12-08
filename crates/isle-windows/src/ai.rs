@@ -942,7 +942,7 @@ mod tests {
     }
 
     #[test]
-    fn requests_are_worded_as_isled_words_them() {
+    fn requests_keep_context_and_language_hints() {
         let first = prompt(
             "open youtube",
             "- Windows 11",
@@ -954,7 +954,9 @@ mod tests {
         assert!(first.starts_with("What Isle knows now"));
         assert!(first.contains("It is Thursday 2026-11-26 14:02."));
         assert!(
-            first.ends_with("The user said, in English (so reply in English): \"open youtube\"")
+            first.ends_with(
+                "The user said, in English (reply in English unless another language is requested): \"open youtube\""
+            )
         );
         let next = prompt(
             "buka spotify dong",
@@ -967,6 +969,17 @@ mod tests {
         assert_eq!(
             next,
             "[Thursday 2026-11-26 14:03] The user said: \"buka spotify dong\""
+        );
+        assert_eq!(
+            prompt(
+                "Открой календарь",
+                "- Windows 11",
+                "now",
+                Some("- Windows 11"),
+                "",
+                ""
+            ),
+            "[now] The user wrote in Cyrillic (follow the language of the request): \"Открой календарь\""
         );
         // What Isle knows is told again only once it changed; an AI without instructions of its own gets the job
         // with the first request.
